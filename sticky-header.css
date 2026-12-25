@@ -1,0 +1,26 @@
+html {
+  --sticky-menu-height: 82px;
+  scroll-padding-top: calc(var(--sticky-menu-height) + .75rem);
+}
+
+@media (max-width: 600px) {
+  html { --sticky-menu-height: 70px; }
+}
+
+html:has(.blog-header) {
+  --sticky-menu-height: calc(4.5rem + 1px);
+}
+
+header.site-header,
+header.blog-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+@media (min-width: 901px) {
+  .article-page .article-toc {
+    inset-block-start: calc(var(--sticky-menu-height) + 1rem);
+    max-height: calc(100dvh - var(--sticky-menu-height) - 2rem);
+  }
+}
