@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo priorizan los experimentos los expertos en CRO | Jennifer Carmen</title>
+<meta name="description" content="Criterios y métodos para ordenar un backlog y elegir qué hipótesis conviene probar primero.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cómo priorizan los experimentos los expertos en CRO">
+<meta property="og:description" content="Criterios y métodos para ordenar un backlog y elegir qué hipótesis conviene probar primero.">
+<meta property="og:url" content="https://jennifercarmen.github.io/blog/priorizar-experimentos-cro/">
+<meta property="og:site_name" content="Jennifer Carmen">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="article:published_time" content="2026-08-08">
+<meta property="article:author" content="https://jennifercarmen.github.io">
+<meta property="og:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo priorizan los experimentos los expertos en CRO">
+<meta name="twitter:description" content="Criterios y métodos para ordenar un backlog y elegir qué hipótesis conviene probar primero.">
+<meta name="twitter:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<link rel="canonical" href="https://jennifercarmen.github.io/blog/priorizar-experimentos-cro/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/_next/static/css/index.Q2o1vap3.css" data-rsc-css-href="/_next/static/css/index.Q2o1vap3.css" data-precedence="vite-rsc/importer-resources">
+<style data-vinext-fonts>/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0.00%;
+  size-adjust: 104.76%;
+}
+
+.__font_geist_1x7d0xu { font-family: 'Geist', 'Geist Fallback'; font-style: normal; }
+
+.__variable_geist_1x7d0xu { --font-sans: 'Geist', 'Geist Fallback'; }
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2) format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.59%;
+}
+
+.__font_geist_mono_0f4jdpq { font-family: 'Geist Mono', 'Geist Mono Fallback'; font-style: normal; }
+
+.__variable_geist_mono_0f4jdpq { --font-mono: 'Geist Mono', 'Geist Mono Fallback'; }
+</style>
+<link rel="stylesheet" href="/blog.css?v=3">
+<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T8XNPMK3');</script><!-- End Google Tag Manager -->
+</head>
+<body class="__variable_geist_1x7d0xu __variable_geist_mono_0f4jdpq">
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8XNPMK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="blog-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="blog-header"><div class="blog-container blog-header-inner"><a class="blog-brand" href="/" aria-label="Jennifer Carmen, inicio del portafolio"><span class="brand-mark" aria-hidden="true">JS</span><span>Jennifer Carmen</span></a><nav aria-label="Navegación principal"><a href="/">Portafolio</a><a href="/blog/" aria-current="true">Blog</a></nav></div>
+</header>
+<main class="blog-container article-page" id="contenido"><div class="article-progress" aria-hidden="true"></div><div class="article-breadcrumb"><a href="/blog/#articulos">Todos los artículos</a></div>
+<article aria-labelledby="article-title">
+<header class="article-header"><p class="blog-eyebrow">CRO y experimentación</p><h1 id="article-title">Cómo priorizan los experimentos los expertos en CRO</h1><p class="article-deck">Criterios y métodos para ordenar un backlog y elegir qué hipótesis conviene probar primero.</p><div class="article-meta"><a class="article-author" href="/"><img src="/images/jennifer-carmen.jpg" alt="" width="38" height="38"/>Jennifer Carmen</a><span class="article-meta-details"><time dateTime="2026-08-08">8 de agosto de 2026</time><span>6<!-- --> min de lectura</span></span></div>
+</header><div class="article-toolbar" data-reader-controls="true" hidden=""><fieldset class="reader-sizes"><legend>Tamaño de letra</legend><button type="button" data-reader-size="normal" aria-label="Texto normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-label="Texto grande" aria-pressed="false">A</button><button type="button" data-reader-size="extra" aria-label="Texto extra grande" aria-pressed="false">A</button></fieldset><div class="reader-tone"><label for="reader-theme">Tema</label><select id="reader-theme" data-reader-theme="true"><option value="light">Claro</option><option value="sepia">Sepia</option><option value="dark">Oscuro</option></select></div></div><div class="article-layout"><details class="article-toc" data-reader-toc="true"><summary>En este artículo</summary><nav aria-label="En este artículo"><ol>
+<li><a href="#seccion-el-problema-no-es-ordenar-el-backlog">El problema no es ordenar el backlog</a>
+</li>
+<li><a href="#seccion-por-que-esto-deberia-incomodarte">Por qué esto debería incomodarte</a>
+</li>
+<li><a href="#seccion-ice-sean-ellis-growthhackers">ICE (Sean Ellis, GrowthHackers)</a>
+</li>
+<li><a href="#seccion-pie-chris-goward-widerfunnel">PIE (Chris Goward, WiderFunnel)</a>
+</li>
+<li><a href="#seccion-pxl-peep-laja-cxl">PXL (Peep Laja, CXL)</a>
+</li>
+<li><a href="#seccion-rice-sean-mcbride-intercom">RICE (Sean McBride, Intercom)</a>
+</li>
+<li><a href="#seccion-eligiendo-el-framework-segun-lo-que-estoy-tratando-de-proteger">Eligiendo el framework según lo que estoy tratando de proteger.</a>
+</li>
+<li><a href="#seccion-finalmente">Finalmente…</a>
+</li></ol></nav></details><div class="article-reading"><div class="article-prose"><p>Si trabajas en CRO o Experimentation, probablemente has estado en una conversación parecida:</p>
+<p>Tenemos 30 ideas en el backlog.</p>
+<p>¿Cuál probamos primero?</p>
+<p>Y entonces aparecen las siguientes preguntas:</p>
+<blockquote><strong>¿El experimento que estoy corriendo esta semana es el correcto, o es simplemente el que más me convenció a mí?</strong></blockquote>
+<blockquote><strong>“¿Qué framework deberíamos usar: ICE, PIE, PLX o RICE?”</strong></blockquote>
+<h2 id="seccion-el-problema-no-es-ordenar-el-backlog">El problema no es ordenar el backlog</h2>
+<p>Imagina que tienes estas tres oportunidades:</p>
+<p><strong>Experimento A:</strong> simplificar el checkout.</p>
+<p><strong>Experimento B:</strong> rediseñar el hero de la home.</p>
+<p><strong>Experimento C:</strong> mejorar la página de detalle de producto.</p>
+<p>Podrías introducirlas en ICE.</p>
+<p>Después en PIE.</p>
+<p>Después en RICE.</p>
+<p>Y obtener <strong>tres rankings diferentes</strong>.</p>
+<p>¿Significa que alguno de los frameworks está equivocado?</p>
+<p>No necesariamente.</p>
+<p>Significa que cada uno está observando el portfolio desde una perspectiva diferente.</p>
+<p>Y aquí aparece una distinción que considero fundamental:</p>
+<p><strong>priorizar no consiste en encontrar una fórmula perfecta.</strong></p>
+<p>Consiste en hacer explícitos los criterios con los que estamos tomando una decisión.</p>
+<p>Durante años usé ICE (Impact, Confidence y Ease). Tres números del 1 al 10, se promedian, se ordena de mayor a menor, se corre el que gana.</p>
+<p>Hasta que un día hice un ejercicio incómodo: tomé cinco hipótesis reales de un backlog y las puntué con cuatro frameworks distintos ICE, PIE, PXL y RICE usando exactamente los mismos datos.</p>
+<p>Basandome en 5 ideas de experimentación, ejemplo:</p>
+
+<ul>
+<li><strong>A.</strong> Autocompletar dirección en checkout
+</li>
+<li><strong>B.</strong> Prueba social y garantías en la página de producto
+</li>
+<li><strong>C.</strong> Personalizar el hero por segmento
+</li>
+<li><strong>D.</strong> Reformular precio y garantía en pricing
+</li>
+<li><strong>E.</strong> Reducir campos del formulario de leads
+</li>
+</ul>
+<p>Con <strong>ICE</strong>, el ranking fue: <strong>B → E → D → A → C</strong></p>
+<p>Con <strong>RICE</strong>, el ranking fue: <strong>B → D → C → E → A</strong></p>
+<p>Fíjate en el experimento E. Segundo lugar en ICE, porque tiene alta confianza y es fácil de implementar. Pero se hunde al cuarto lugar en RICE, porque solo alcanza a 12,000 usuarios por trimestre.</p>
+<p>Y fíjate en el experimento C. Último lugar en ICE baja confianza, difícil de ejecutar. Pero sube al tercer lugar en RICE, porque su alcance de 300,000 usuarios compensa matemáticamente esas debilidades.</p>
+<p><strong>Mismo backlog. Mismos datos. Dos rankings casi opuestos.</strong></p>
+<p>Esto no es un error de cálculo. Es la prueba de algo que casi nadie dice en voz alta: <strong>el framework que eliges no mide tus experimentos, decide cuáles vas a correr.</strong></p>
+<h2 id="seccion-por-que-esto-deberia-incomodarte">Por qué esto debería incomodarte</h2>
+<p>La mayoría de los equipos de growth y CRO tratan la priorización como un trámite. Se llena una hoja, se calcula un score, se corre el número más alto, se sigue con la vida.</p>
+<p>Pero cada framework ocupado en esa hoja fue diseñado para resolver un problema distinto:</p>
+<h2 id="seccion-ice-sean-ellis-growthhackers"><strong>ICE</strong> (Sean Ellis, GrowthHackers)</h2>
+<p>nació para equipos sin research function, que necesitan velocidad y una forma simple de comparar ideas. Es rápido. También es, en sus propias palabras, “priorización relativa, deliberadamente imperfecta.”</p>
+<figure><img src="https://cdn-images-1.medium.com/max/990/1*uT8oguALLU6xAdHgsNMFIA.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<p>ICE normalmente evalúa:</p>
+<p><strong>Impact + Confidence + Ease</strong></p>
+<p>Aquí aparece una variable especialmente interesante:</p>
+<p><strong>Confidence.</strong></p>
+<p>Porque dos ideas pueden tener un impacto potencial parecido, pero niveles de evidencia completamente diferentes.</p>
+<p>Imagina:</p>
+<blockquote>Experimento A</blockquote>
+<p>Creemos que eliminar campos del checkout aumentará conversión.</p>
+<p>Evidencia:</p>
+
+<ul>
+<li>funnel analytics,
+</li>
+<li>session recordings,
+</li>
+<li>errores observados,
+</li>
+<li>feedback de usuarios.
+</li>
+</ul>
+<blockquote>Experimento B</blockquote>
+<p>Creemos que cambiar el color del CTA aumentará conversión.</p>
+<p>Evidencia:</p>
+
+<ul>
+<li>alguien del equipo piensa que “destacaría más”.
+</li>
+</ul>
+<p>Ambas ideas podrían recibir un Impact alto.</p>
+<p>Pero claramente no tenemos la misma confianza en ellas.</p>
+<p>ICE permite incorporar esa diferencia.</p>
+<p>Por eso puede funcionar bien en organizaciones donde necesitamos movernos rápido y existe un backlog amplio de oportunidades.</p>
+<p><em>Su riesgo es parecido al de PIE: </em><strong><em>la falsa precisión.*******</em></strong></p>
+<p>Impact = 8.</p>
+<p>Confidence = 6.</p>
+<p>Ease = 7.</p>
+<p>Resultado: (I+C+E)/3 = 7/10</p>
+<h2 id="seccion-pie-chris-goward-widerfunnel"><strong>PIE</strong> (Chris Goward, WiderFunnel)</h2>
+<figure><img src="https://cdn-images-1.medium.com/max/940/1*eRFm5HSkh3mn4Xfh4v7uow.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<p>PIE suele trabajar con tres dimensiones:</p>
+<p><strong>Potential + Importance + Ease</strong></p>
+<p>Su lógica resulta especialmente útil en contextos de CRO porque obliga a preguntarnos:</p>
+
+<ul>
+<li>¿Cuánto espacio de mejora parece existir?
+</li>
+<li>¿Qué tan importante es esta página, journey o audiencia?
+</li>
+<li>¿Qué tan fácil es ejecutar la optimización?
+</li>
+</ul>
+<p>Por ejemplo, imagina una página de checkout con:</p>
+
+<ul>
+<li>alto volumen de usuarios,
+</li>
+<li>una caída importante en conversión,
+</li>
+<li>evidencia cualitativa de fricción,
+</li>
+<li>y una modificación relativamente sencilla.
+</li>
+</ul>
+<p>PIE probablemente la llevaría rápidamente hacia arriba en el backlog.</p>
+<p>Y eso tiene sentido.</p>
+<p>Pero PIE tiene una limitación importante:</p>
+<p><strong>“Potential” puede convertirse fácilmente en opinión disfrazada de número.</strong></p>
+<p>Si alguien dice:</p>
+<blockquote><em>Potential = 9</em></blockquote>
+<p>la siguiente pregunta debería ser:</p>
+<blockquote><em>¿Por qué 9?</em></blockquote>
+<p>¿Analytics? ¿Heatmaps? ¿Session recordings? ¿Research? ¿Benchmark? ¿O simplemente creemos que hay una oportunidad?</p>
+<p>Un score sin evidencia sigue siendo una opinión.</p>
+<h2 id="seccion-pxl-peep-laja-cxl"><strong>PXL</strong> (Peep Laja, CXL)</h2>
+<p>Es la respuesta directa a la subjetividad de los dos anteriores. En lugar de preguntarte “¿qué tan impactante crees que es esto del 1 al 10?”, te obliga a responder preguntas concretas: ¿está arriba del pliegue? ¿hay heatmaps que lo respalden? ¿hay investigación cualitativa detrás?</p>
+<figure><img src="https://cdn-images-1.medium.com/max/1024/1*Ct76N9nK1MXaQQSd9ox5cA.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<h2 id="seccion-rice-sean-mcbride-intercom"><strong>RICE</strong> (Sean McBride, Intercom)</h2>
+<p>Le agrega Reach a la ecuación de Ice y, más importante, <strong>divide por esfuerzo en vez de promediar</strong>. Eso cambia todo. Una idea brillante que toma cuatro meses puede perder contra una idea decente que toma una semana.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/1024/1*AFkly2XwEqI2Amwg7lFLrg.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<h2 id="seccion-eligiendo-el-framework-segun-lo-que-estoy-tratando-de-proteger">Eligiendo el framework según lo que estoy tratando de proteger.</h2>
+<p>Ninguno es “el mejor”. Cada uno está optimizado para una función objetivo distinta, y la mayoría de los equipos nunca se detiene a preguntarse cuál función objetivo realmente les importa.</p>
+
+<ul>
+<li>Si compito por capacidad de desarrollo entre iniciativas de tamaño muy distinto → <strong>RICE</strong>
+</li>
+<li>Si mi equipo tiene research y necesito consistencia → <strong>PXL</strong>
+</li>
+<li>Si estoy empezando y necesito velocidad sobre precisión → <strong>ICE</strong>
+</li>
+</ul>
+<p>Sin embargo, algo que descubrí en mi experiencia personal es que:</p>
+<blockquote><strong><em>PXL suele encajar mejor para priorizar hipótesis de experimentación CRO, mientras que RICE suele encajar mejor para priorizar iniciativas de producto.</em></strong></blockquote>
+<p>¿Porque?</p>
+<p>La razón se entiende fácil comparando <strong>qué pregunta intenta responder cada uno:</strong></p>
+<figure><img src="https://cdn-images-1.medium.com/max/1024/1*YBd5TDsQxZm5HghkGEjwsA.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<h2 id="seccion-finalmente">Finalmente…</h2>
+<p>Ni ICE, ni PIE, ni PXL, ni RICE reemplazan una revisión humana cuando hay dependencias técnicas, riesgo de marca, o una decisión estratégica que pesa más que cualquier número.</p>
+<p>El propio Intercom, creador de RICE, lo advierte: el score es una guía, no una regla que deba obedecerse ciegamente cuando hay una excepción justificada.</p>
+<p>Y ahí está, creo, el verdadero problema de cómo se enseña priorización en CRO: se presenta como una fórmula que resuelve la incertidumbre, cuando en realidad es una <strong>herramienta para tener mejores conversaciones sobre la incertidumbre</strong>. El número no es la decisión. Es el punto de partida de la pregunta correcta: <em>“¿por qué crees que esto va a funcionar, y qué evidencia tienes de que no te estás mintiendo a ti mismo?” “¿Estamos priorizando experimentos… o simplemente poniendo números a nuestras opiniones?”</em></p>
+<p>Y tú ¿Qué framework usa tu equipo, y hace cuánto no lo cuestionas? Te leo en los comentarios.</p>
+</div><p class="article-source"><a href="https://medium.com/@jennifercarmen/c%C3%B3mo-priorizan-los-experimentos-los-expertos-en-cro-963742b76e7d">Ver publicación original en Medium</a></p></div></div>
+</article>
+<section class="article-more" aria-labelledby="related-title"><h2 id="related-title">Sigue leyendo</h2>
+<ul class="article-related-list">
+<li><a href="/blog/analizar-resultados-experimentos-cro/">Cómo analizar los resultados de un experimento en CRO (Guía práctica)</a>
+</li>
+<li><a href="/blog/planificacion-anual-cro/">Planificación anual en CRO (Conversion rate optimization)</a>
+</li>
+</ul>
+</section><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cómo priorizan los experimentos los expertos en CRO","datePublished":"2026-08-08","description":"Criterios y métodos para ordenar un backlog y elegir qué hipótesis conviene probar primero.","author":{"@type":"Person","name":"Jennifer Carmen","url":"https://jennifercarmen.github.io"},"mainEntityOfPage":"https://jennifercarmen.github.io/blog/priorizar-experimentos-cro/","inLanguage":"es-PE"}</script>
+</main><!--$--><!--/$-->
+<footer class="blog-footer"><div class="blog-container"><span>© <!-- -->Jennifer Carmen</span><a href="/#contacto">Contacto</a></div>
+</footer></div>
+<script type="module" src="/article-reader.js"></script>
+</body>
+</html>

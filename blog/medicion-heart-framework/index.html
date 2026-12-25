@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrategia de medición con Heart Framework | Jennifer Carmen</title>
+<meta name="description" content="Cómo aplicar el marco HEART para definir métricas de experiencia de usuario en productos digitales.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Estrategia de medición con Heart Framework">
+<meta property="og:description" content="Cómo aplicar el marco HEART para definir métricas de experiencia de usuario en productos digitales.">
+<meta property="og:url" content="https://jennifercarmen.github.io/blog/medicion-heart-framework/">
+<meta property="og:site_name" content="Jennifer Carmen">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="article:published_time" content="2020-07-21">
+<meta property="article:author" content="https://jennifercarmen.github.io">
+<meta property="og:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estrategia de medición con Heart Framework">
+<meta name="twitter:description" content="Cómo aplicar el marco HEART para definir métricas de experiencia de usuario en productos digitales.">
+<meta name="twitter:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<link rel="canonical" href="https://jennifercarmen.github.io/blog/medicion-heart-framework/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/_next/static/css/index.Q2o1vap3.css" data-rsc-css-href="/_next/static/css/index.Q2o1vap3.css" data-precedence="vite-rsc/importer-resources">
+<style data-vinext-fonts>/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0.00%;
+  size-adjust: 104.76%;
+}
+
+.__font_geist_1x7d0xu { font-family: 'Geist', 'Geist Fallback'; font-style: normal; }
+
+.__variable_geist_1x7d0xu { --font-sans: 'Geist', 'Geist Fallback'; }
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2) format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.59%;
+}
+
+.__font_geist_mono_0f4jdpq { font-family: 'Geist Mono', 'Geist Mono Fallback'; font-style: normal; }
+
+.__variable_geist_mono_0f4jdpq { --font-mono: 'Geist Mono', 'Geist Mono Fallback'; }
+</style>
+<link rel="stylesheet" href="/blog.css?v=3">
+<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T8XNPMK3');</script><!-- End Google Tag Manager -->
+</head>
+<body class="__variable_geist_1x7d0xu __variable_geist_mono_0f4jdpq">
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8XNPMK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="blog-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="blog-header"><div class="blog-container blog-header-inner"><a class="blog-brand" href="/" aria-label="Jennifer Carmen, inicio del portafolio"><span class="brand-mark" aria-hidden="true">JS</span><span>Jennifer Carmen</span></a><nav aria-label="Navegación principal"><a href="/">Portafolio</a><a href="/blog/" aria-current="true">Blog</a></nav></div>
+</header>
+<main class="blog-container article-page" id="contenido"><div class="article-progress" aria-hidden="true"></div><div class="article-breadcrumb"><a href="/blog/#articulos">Todos los artículos</a></div>
+<article aria-labelledby="article-title">
+<header class="article-header"><p class="blog-eyebrow">Analítica y MarTech</p><h1 id="article-title">Estrategia de medición con Heart Framework</h1><p class="article-deck">Cómo aplicar el marco HEART para definir métricas de experiencia de usuario en productos digitales.</p><div class="article-meta"><a class="article-author" href="/"><img src="/images/jennifer-carmen.jpg" alt="" width="38" height="38"/>Jennifer Carmen</a><span class="article-meta-details"><time dateTime="2020-07-21">21 de julio de 2020</time><span>8<!-- --> min de lectura</span></span></div>
+</header><div class="article-toolbar" data-reader-controls="true" hidden=""><fieldset class="reader-sizes"><legend>Tamaño de letra</legend><button type="button" data-reader-size="normal" aria-label="Texto normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-label="Texto grande" aria-pressed="false">A</button><button type="button" data-reader-size="extra" aria-label="Texto extra grande" aria-pressed="false">A</button></fieldset><div class="reader-tone"><label for="reader-theme">Tema</label><select id="reader-theme" data-reader-theme="true"><option value="light">Claro</option><option value="sepia">Sepia</option><option value="dark">Oscuro</option></select></div></div><div class="article-layout"><details class="article-toc" data-reader-toc="true"><summary>En este artículo</summary><nav aria-label="En este artículo"><ol>
+<li><a href="#seccion-finalmente-ahora-que-hemos-logrado-definir-todo-el-proceso-de-la-mano-del-marco-heart-debemos-plantear-prioridades-y-el-roadmap-de-trabajo-con-eso-tendremos-la-estrategia-que-nos-permitira-lograr-conocer-si-nuestro-producto-satisface-las-necesidades-reales-del-cliente-buscando-generar-mayor-valor-a-la-imagen-de-la-organizacion">Finalmente, ahora que hemos logrado definir todo el proceso de la mano del marco Heart, debemos plantear prioridades y el roadmap de trabajo. Con eso tendremos la estrategia que nos permitirá lograr conocer si nuestro producto satisface las necesidades reales del cliente buscando generar mayor valor a la imagen de la organización.</a>
+</li>
+<li><a href="#seccion-recomendaciones">Recomendaciones</a>
+</li>
+<li><a href="#seccion-conclusion">Conclusión</a>
+</li>
+<li><a href="#seccion-referencias">Referencias:</a>
+</li></ol></nav></details><div class="article-reading"><div class="article-prose"><p>Con la implementación de más productos y servicios digitales nos enfrentamos a nuevos desafíos y oportunidades para medir la experiencia del usuario a gran escala. Actualmente, existe una gran necesidad de métricas centradas en el usuario que nos permitan medir el impacto en el comportamiento por lo que buscamos lograr convertir la información en conocimiento para diseñar mejores experiencias e impulsar las decisiones de negocio y diseño.</p>
+
+
+<p>Pero debes saber que medir no es una tarea fácil, <strong>existen millones de métricas y a veces nos enfocamos en las que no resultan relevantes </strong>por eso se dice que <strong>muchas veces estamos viendo solo la punta del iceberg</strong> y realmente no vemos más allá. La idea es reconocer cuáles son las métricas que nos mueven la aguja del negocio.</p>
+
+
+<blockquote>
+                <p><strong>Muchas veces en los productos digitales medimos algunas cosas que nos hacen creer que nuestro producto es exitoso cuando en realidad no lo es.</strong></p>
+               </blockquote>
+
+
+<figure>
+
+                 <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*MeSjxYcJwOwsn8VsuWGJAQ.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+
+               </figure>
+
+
+<p>Todo esto conlleva a definir un baseline y lanzarnos a desarrollar una <strong>estrategia de medición</strong> alineada a los objetivos de negocio, al proyecto y a los objetivos del usuario. Para ello debemos tener en cuenta que estos deben ser cuidadosamente medidos a lo largo de la vida de un producto/servicio.</p>
+
+
+<p>Según Alfred D. Changer Jr., 2003 reconocido historiador de la economía estadounidense y profesor de historia de los negocios en la escuela de negocios de Harvard nos define que la estrategia es la determinación de metas y objetivos básicos de largo plazo de la empresa, la adopción de los cursos de acción y la asignación de recursos necesarios para lograr dichas metas.</p>
+
+
+<p>Con la necesidad de definir esta estrategia nos encontramos con un marco de trabajo que nos permite crear un proceso para definir métricas centradas en la experiencia de usuario a gran escala, estamos hablando de HEART el framework que ha ayudado a miles de equipos de producto a tomar decisiones más informadas por la data obtenida de las interacciones con el fin de crear un diseño estratégico centrado en el usuario.</p>
+
+
+<p><strong>Heart </strong>por sus siglas Happiness, Engagement, Adoption, Retention y Task Success , es un <strong>framework </strong>desarrollado por <strong>Kerry Rodden, Hilary Hutchinson y Xin Fu </strong>equipo de investigadores de Google en el año 2010 con la finalidad de ayudar a los equipos de UX a elegir y definir métricas apropiadas que reflejen tanto la calidad de la experiencia del usuario como los objetivos de su producto. Este es un marco de trabajo que consta de 5 factores que te ayudarán a medir la calidad de tu aplicación.</p>
+
+
+<figure>
+
+                 <img src="https://miro.medium.com/v2/resize:fit:1118/format:webp/1*ByiDepGcLOt2bxzgubT5_g.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+
+                <figcaption>Fig. 1 — El marco HEART combinado con el proceso Metas-Señales-Métricas.</figcaption>
+               </figure>
+
+
+<blockquote>
+                <p><strong>Felicidad:</strong></p>
+               </blockquote>
+
+
+<p>Mide la satisfacción de un usuario con el producto relacionado con aspectos subjetivos de la experiencia del usuario, como la satisfacción, el atractivo visual, la probabilidad de recomendar y la facilidad de uso percibida.</p>
+
+
+<p><em>Responde a la pregunta: ¿Cómo se sienten los usuarios usando el producto/servicio?</em></p>
+
+
+<p>Regularmente es obtenida vía una encuesta o a través del NPS. Por ejemplo: Satisfacción al usar Spotify.</p>
+
+
+<blockquote>
+                <p><strong>Engagement</strong></p>
+               </blockquote>
+
+
+<p>Mide qué tan involucrado está un usuario con el producto, en el contexto de las métricas el término se usa normalmente para referirse a los indicadores de comportamiento, como la frecuencia, la intensidad o la profundidad de la interacción.</p>
+
+
+<p><em>Responde a la pregunta: ¿Con qué frecuencia vuelven tus usuarios?​</em></p>
+
+
+<p>Por ejemplo: # de visitas por semana o # de stories subidos o # de stories vistos en Instagram</p>
+
+
+<blockquote>
+                <p><strong>Adopción</strong></p>
+               </blockquote>
+
+
+<p>Mide los nuevos usuarios que están usando un producto o funcionalidad. Las métricas de adopción rastrean cuántos usuarios nuevos comienzan a usar un producto durante un período de tiempo determinado.</p>
+
+
+<p><em>Responde a la pregunta: ¿cuántos nuevos usuarios empezaron a usar la funcionalidad/producto por primera vez y se vuelven usuarios habituales​?​</em></p>
+
+
+<p>Por ejemplo: la cantidad de usuarios en los últimos siete días, # de actualizaciones a la última versión o las compras hechas por nuevos usuarios.</p>
+
+
+<blockquote>
+                <p><strong>Retención</strong></p>
+               </blockquote>
+
+
+<p>Mide cuántos de los usuarios dentro un período de tiempo todavía están presentes o retornando a un producto.</p>
+
+
+<p><em>Responde a la pregunta: ¿Qué porcentaje de usuarios están volviendo al producto?​</em></p>
+
+
+<p>Por ejemplo: # de usuarios activos en 3 meses o # de recompras.</p>
+
+
+<blockquote>
+                <p><strong>Tarea exitosa</strong></p>
+               </blockquote>
+
+
+<p>Mide la eficiencia, la eficacia y el ratio de error al usar un producto.</p>
+
+
+<p><em>Responde a la pregunta: ¿Pueden los usuarios lograr su objetivo rápido y fácil?</em></p>
+
+
+<p>Por ejemplo: eficiencia (el tiempo para completar una tarea), la efectividad (el porcentaje de tareas completadas) y la tasa de error.</p>
+
+
+<p><strong><em>Estrategia de medición con Google Heart</em></strong></p>
+
+
+<p>Para planificar nuestra estrategia de medición primero debemos saber y entender el modelo de negocio en el que estamos trabajando ya que esto nos ayuda a “abrir la mente”, saber hacia dónde queremos dirigirnos y entender si lo que se va a medir será factible.</p>
+
+
+<p>Una vez tengamos todo el panorama más claro, debemos empezar a diseñar la estrategia orientada a objetivos centrados en el usuario que nos permita definir qué es lo que se quiere medir y el entorno de trabajo Heart nos ayudará a no divagar en el proceso.</p>
+
+
+<p>Y bien, ahora que conocemos los 5 factores del marco HEART es tiempo de aplicarlos pero hay más: El marco va de la mano con el proceso Metas-Señales-Métricas, que mide las metas específicas de un producto, por lo que los siguientes pasos serán:</p>
+
+
+<ol>
+
+<li><strong>Establecer Objetivos</strong>
+</li>
+               </ol>
+
+
+<p>Es primordial definir un objetivo para cada factor de Heart especialmente en términos de experiencia del usuario, de esta forma podemos elegir métricas que nos ayuden a medir el progreso hacia esos objetivos. Para ello recomendamos tener un tiempo de brainstorming ya que los miembros del equipo siempre tendrán ideas diferentes y debemos conocer cada punto de vista por parte del equipo involucrado para enfocarnos en priorizar las métricas que nos permitan conocer si estamos logrando cumplir los objetivos.</p>
+
+
+<p><strong>2. Para cada objetivo debemos identificar señales</strong></p>
+
+
+<p>Una señal es un indicador que indica si un objetivo se está cumpliendo y nos hace pensar en cómo el éxito o el fracaso de los objetivos podrían manifestarse en el comportamiento o las actitudes del usuario, en un ejemplo expuesto por Rodden, una señal para medir el engagement de YouTube podría ser el «tiempo que los usuarios pasan viendo videos». De esta manera uno debe preguntarse ¿Qué comportamientos o actitudes indicarían que su objetivo se ha cumplido o fracasado?</p>
+
+
+<p>Nos preguntamos por el fracaso porque a veces, la falla es más fácil de identificar que el éxito, por ejemplo el abandono del proceso de compra.</p>
+
+
+<p><strong>3. Identificar cómo medir cada señal.</strong></p>
+
+
+<p>Se debe afinar las <strong>señales en métricas</strong> que rastrearemos con el tiempo, debemos mantenernos enfocados en <strong>definir las métricas de diseño que estén estrechamente relacionadas a alimentar la matriz de OKR’s</strong> para evitar esfuerzos innecesarios ya que estás nos ayudarán en la toma de buenas decisiones y no olvidemos que generar métricas que no significan nada te va a ayudar muy poco a mejorar tu UX.</p>
+
+
+<blockquote>
+                <p>El proceso de Metas-Señales-Métricas nos debe conducir a una priorización de métricas; es más importante realizar un seguimiento de las métricas relacionadas con sus principales objetivos. Evite la tentación de agregar “estadísticas interesantes” a su lista. ¿Usará estos números para ayudarlo a tomar una decisión? ¿Realmente necesita rastrearlos con el tiempo, o es suficiente una instantánea actual? Manténgase enfocado en las métricas que están estrechamente relacionadas con sus objetivos para evitar esfuerzos innecesarios de implementación y el desorden del tablero.” (<a href="https://library.gv.com/@kerryrodden?source=post_page-----5f46359ab5be----------------------">Kerry Rodden</a>,2015)</p>
+               </blockquote>
+
+
+<h2 id="seccion-finalmente-ahora-que-hemos-logrado-definir-todo-el-proceso-de-la-mano-del-marco-heart-debemos-plantear-prioridades-y-el-roadmap-de-trabajo-con-eso-tendremos-la-estrategia-que-nos-permitira-lograr-conocer-si-nuestro-producto-satisface-las-necesidades-reales-del-cliente-buscando-generar-mayor-valor-a-la-imagen-de-la-organizacion"><strong>Finalmente, ahora que hemos logrado definir todo el proceso de la mano del marco Heart, </strong>debemos plantear prioridades y el roadmap de trabajo. Con eso tendremos la estrategia que no<strong>s permitirá lograr conocer si nuestro producto satisface las necesidades reales del cliente buscando generar mayor valor a la imagen de la organización.</strong></h2>
+
+
+<h2 id="seccion-recomendaciones"><strong><em>Recomendaciones</em></strong></h2>
+
+
+
+<ul>
+
+<li>Revise la<a href="http://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf"> documentación original</a> de marco de trabajo HEART para ver detalles sobre los objetivos, señales y métricas
+</li>
+
+<li>Es importante reducir tu lista de objetivos a no más de 3. Si bien centrarse en todos los aspectos del marco HEART puede parecer una buena manera de construir una experiencia de usuario casi perfecta, no es práctico intentarlo con cinco factores, lo recomendable es trabajar por prioridades.
+</li>
+
+<li>Nunca debemos definir objetivos en base a las métricas existentes, debemos seguir los pasos previos antes de considerar las métricas.
+</li>
+
+<li>Al momento de definir las métricas para el producto es bueno siempre preguntar: ¿Esta métrica me haría repensar mi producto y rediseñar su UX?”. Si la respuesta es no, entonces la recopilación de la métrica no es muy útil y solo consume recursos. Cada métrica debe ser algo accionable y que responda a una preocupación clave del negocio.
+</li>
+
+<li>Es más útil medir las métricas de Engagement como un promedio por usuario, en lugar de como un recuento total, porque un aumento en el total podría ser el resultado de más usuarios, más no del incremento de uso en el producto.
+</li>
+
+</ul>
+
+
+<h2 id="seccion-conclusion">Conclusión</h2>
+
+
+<p>Google Heart nos permite medir el éxito de nuestro producto pero debemos recordar que el proceso para tener éxito es reiterativo es decir siempre debemos estar en la búsqueda de complacer a nuestros usuarios y una buena forma de conseguirlo es prestando atención a cómo interactúan, medir los eventos clave específicos del producto y determinar las áreas en las que podemos mejorar.</p>
+
+
+<p>Recordemos siempre que cualquier miembro del equipo puede usar, entender y aplicar la metodología para conseguir los mejores resultados y tratemos siempre de equilibrar las métricas cuantitativas con los comentarios cualitativos de los usuarios aplicando Heart.</p>
+
+
+<p><em>¡Google HEART puede ser aplicable a todo el producto o una función específica!</em></p>
+
+
+<h2 id="seccion-referencias">Referencias:</h2>
+
+
+<p>[1] Kerry Rodden, Hilary Hutchinson, and Xin Fu, «G<a href="https://static.googleusercontent.com/media/research.google.com/es//pubs/archive/36299.pdf">oogleusercontent</a>» [En línea]. Available: <a href="https://static.googleusercontent.com/media/research.google.com/es//pubs/archive/36299.pdf">https://static.googleusercontent.com/media/research.google.com/es//pubs/archive/36299.pdf</a></p>
+
+
+<p>[2]Kerry Rodden, «Librarygv» 2015. Available: <a href="https://library.gv.com/how-to-choose-the-right-ux-metrics-for-your-product-5f46359ab5be">https://library.gv.com/how-to-choose-the-right-ux-metrics-for-your-product-5f46359ab5be</a></p>
+
+
+<p>[3] Emili Bonnie, «C<a href="https://clevertap.com/blog/google-heart-framework/">levertap</a>» 2020. [En línea]. Available: <a href="https://clevertap.com/blog/google-heart-framework/">https://clevertap.com/blog/google-heart-framework/</a></p>
+
+
+<p>[4] <a href="https://www.dtelepathy.com/">Telepathy</a>, «dtelepathy» [En línea]. Available: <a href="https://www.dtelepathy.com/ux-metrics/">https://www.dtelepathy.com/ux-metrics/</a></p></div><p class="article-source"><a href="https://medium.com/@jennifercarmen/estrategia-de-medici%C3%B3n-con-heart-framework-1aab38ca5d1a">Ver publicación original en Medium</a></p></div></div>
+</article>
+<section class="article-more" aria-labelledby="related-title"><h2 id="related-title">Sigue leyendo</h2>
+<ul class="article-related-list">
+<li><a href="/blog/google-tag-gateway/">Google Tag Gateway: el nuevo cambio en GTM que puede transformar cómo medimos las conversiones en 2026</a>
+</li>
+<li><a href="/blog/web-vs-mobile-analytics/">Entendiendo Web vs Mobile Analytics.</a>
+</li>
+</ul>
+</section><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Estrategia de medición con Heart Framework","datePublished":"2020-07-21","description":"Cómo aplicar el marco HEART para definir métricas de experiencia de usuario en productos digitales.","author":{"@type":"Person","name":"Jennifer Carmen","url":"https://jennifercarmen.github.io"},"mainEntityOfPage":"https://jennifercarmen.github.io/blog/medicion-heart-framework/","inLanguage":"es-PE"}</script>
+</main><!--$--><!--/$-->
+<footer class="blog-footer"><div class="blog-container"><span>© <!-- -->Jennifer Carmen</span><a href="/#contacto">Contacto</a></div>
+</footer></div>
+<script type="module" src="/article-reader.js"></script>
+</body>
+</html>

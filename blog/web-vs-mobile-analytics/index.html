@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entendiendo Web vs Mobile Analytics. | Jennifer Carmen</title>
+<meta name="description" content="Diferencias entre cómo se generan y se miden las interacciones en un sitio web y en una app.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Entendiendo Web vs Mobile Analytics.">
+<meta property="og:description" content="Diferencias entre cómo se generan y se miden las interacciones en un sitio web y en una app.">
+<meta property="og:url" content="https://jennifercarmen.github.io/blog/web-vs-mobile-analytics/">
+<meta property="og:site_name" content="Jennifer Carmen">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="article:published_time" content="2026-04-13">
+<meta property="article:author" content="https://jennifercarmen.github.io">
+<meta property="og:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Entendiendo Web vs Mobile Analytics.">
+<meta name="twitter:description" content="Diferencias entre cómo se generan y se miden las interacciones en un sitio web y en una app.">
+<meta name="twitter:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<link rel="canonical" href="https://jennifercarmen.github.io/blog/web-vs-mobile-analytics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/_next/static/css/index.Q2o1vap3.css" data-rsc-css-href="/_next/static/css/index.Q2o1vap3.css" data-precedence="vite-rsc/importer-resources">
+<style data-vinext-fonts>/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0.00%;
+  size-adjust: 104.76%;
+}
+
+.__font_geist_1x7d0xu { font-family: 'Geist', 'Geist Fallback'; font-style: normal; }
+
+.__variable_geist_1x7d0xu { --font-sans: 'Geist', 'Geist Fallback'; }
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2) format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.59%;
+}
+
+.__font_geist_mono_0f4jdpq { font-family: 'Geist Mono', 'Geist Mono Fallback'; font-style: normal; }
+
+.__variable_geist_mono_0f4jdpq { --font-mono: 'Geist Mono', 'Geist Mono Fallback'; }
+</style>
+<link rel="stylesheet" href="/blog.css?v=3">
+<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T8XNPMK3');</script><!-- End Google Tag Manager -->
+</head>
+<body class="__variable_geist_1x7d0xu __variable_geist_mono_0f4jdpq">
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8XNPMK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="blog-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="blog-header"><div class="blog-container blog-header-inner"><a class="blog-brand" href="/" aria-label="Jennifer Carmen, inicio del portafolio"><span class="brand-mark" aria-hidden="true">JS</span><span>Jennifer Carmen</span></a><nav aria-label="Navegación principal"><a href="/">Portafolio</a><a href="/blog/" aria-current="true">Blog</a></nav></div>
+</header>
+<main class="blog-container article-page" id="contenido"><div class="article-progress" aria-hidden="true"></div><div class="article-breadcrumb"><a href="/blog/#articulos">Todos los artículos</a></div>
+<article aria-labelledby="article-title">
+<header class="article-header"><p class="blog-eyebrow">Analítica y MarTech</p><h1 id="article-title">Entendiendo Web vs Mobile Analytics.</h1><p class="article-deck">Diferencias entre cómo se generan y se miden las interacciones en un sitio web y en una app.</p><div class="article-meta"><a class="article-author" href="/"><img src="/images/jennifer-carmen.jpg" alt="" width="38" height="38"/>Jennifer Carmen</a><span class="article-meta-details"><time dateTime="2026-04-13">13 de abril de 2026</time><span>2<!-- --> min de lectura</span></span></div>
+</header><div class="article-toolbar" data-reader-controls="true" hidden=""><fieldset class="reader-sizes"><legend>Tamaño de letra</legend><button type="button" data-reader-size="normal" aria-label="Texto normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-label="Texto grande" aria-pressed="false">A</button><button type="button" data-reader-size="extra" aria-label="Texto extra grande" aria-pressed="false">A</button></fieldset><div class="reader-tone"><label for="reader-theme">Tema</label><select id="reader-theme" data-reader-theme="true"><option value="light">Claro</option><option value="sepia">Sepia</option><option value="dark">Oscuro</option></select></div></div><div class="article-layout"><details class="article-toc" data-reader-toc="true"><summary>En este artículo</summary><nav aria-label="En este artículo"><ol>
+<li><a href="#seccion-web-analytics-una-capa-externa">🌐 Web analytics: una capa externa</a>
+</li>
+<li><a href="#seccion-tecnicamente">Técnicamente:</a>
+</li>
+<li><a href="#seccion-mobile-analytics-parte-del-codigo-de-la-app">📱 Mobile analytics: parte del código de la app</a>
+</li>
+<li><a href="#seccion-diferencias-que-te-importan-como-analista">⚖️ Diferencias que te importan como analista</a>
+</li>
+<li><a href="#seccion-implicancias-para-analitica">⚖️ Implicancias para analítica</a>
+</li>
+<li><a href="#seccion-conclusion">🚀 Conclusión</a>
+</li></ol></nav></details><div class="article-reading"><div class="article-prose"><figure><img src="https://cdn-images-1.medium.com/max/931/1*uSbJQ2l-u1W4fXBk5ntV2w.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<p>En analítica digital, no todos los datos se generan de la misma forma.</p>
+<p>Una de las diferencias más importantes y menos entendidas está entre <strong>web analytics</strong> y <strong>mobile analytics</strong>.</p>
+<h2 id="seccion-web-analytics-una-capa-externa">🌐 Web analytics: una capa externa</h2>
+<p>En entornos web, herramientas como GA4 funcionan a través de <strong>scripts que se inyectan en el navegador</strong>.</p>
+<p>Ejemplo:</p>
+<h3 id="seccion-html">HTML</h3>
+<blockquote>&lt;script src=”<a href="https://www.googletagmanager.com/gtag/js?id=G-XXXX">https://www.googletagmanager.com/gtag/js?id=G-XXXX</a>&quot;&gt;&lt;/script&gt;</blockquote>
+<p>Esto implica que:</p>
+
+<ul>
+<li>el tracking no forma parte del backend del sitio
+</li>
+<li>puede modificarse rápidamente (por ejemplo, con GTM)
+</li>
+<li>los cambios no requieren un nuevo despliegue del producto
+</li>
+</ul>
+<p>👉 Es una capa que se añade “encima” del sitio.</p>
+<h2 id="seccion-tecnicamente">Técnicamente:</h2>
+
+<ul>
+<li>El navegador descarga el script desde Google
+</li>
+<li>Se ejecuta en <strong>JavaScript runtime del navegador</strong>
+</li>
+<li>Puedes modificarlo sin recompilar el sitio (ej: GTM)
+</li>
+<li>Es una <strong>capa desacoplada del core del producto</strong>
+</li>
+</ul>
+<p>👉 Aunque esté en el HTML, <strong>no es parte del “sistema compilado” del sitio</strong></p>
+<h2 id="seccion-mobile-analytics-parte-del-codigo-de-la-app">📱 Mobile analytics: parte del código de la app</h2>
+<p>En aplicaciones móviles, la analítica se implementa mediante <strong>SDKs integrados directamente en el código</strong>.</p>
+<h3 id="seccion-kotlin">Kotlin</h3>
+<blockquote>Firebase.analytics.logEvent(“select_content”, bundle)</blockquote>
+<p>Esto implica que:</p>
+
+<ul>
+<li>el tracking forma parte del binario de la app (el binario de una aplicación es el archivo ejecutable final).
+</li>
+<li>los eventos se definen en el código
+</li>
+<li>los cambios suelen requerir un nuevo release
+</li>
+</ul>
+<p>Cuando creas una app: escribes código (Kotlin) y Android Studio lo convierte en un archivo final:<br> 👉 APK (la app instalada)</p>
+<p>Ese APK es lo que llamamos:<br> 👉 binario</p>
+<p>👉 No es una capa externa, es parte del sistema.</p>
+<h2 id="seccion-diferencias-que-te-importan-como-analista">⚖️ Diferencias que te importan como analista</h2>
+<figure><img src="https://cdn-images-1.medium.com/max/688/1*858xIVgG6d1HGsVX1ugCew.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Diferencias Web &amp; Móbile</figcaption></figure>
+<figure><img src="https://cdn-images-1.medium.com/max/610/1*c2H3s97Sm2XZNrmgt8VEEw.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Diferencias en la implementación “Script” vs “SDK”</figcaption></figure>
+<h2 id="seccion-implicancias-para-analitica">⚖️ Implicancias para analítica</h2>
+<p>Esta diferencia técnica cambia completamente la forma de trabajar:</p>
+
+<ul>
+<li>En web, puedes ajustar el tracking de forma iterativa
+</li>
+<li>En mobile, necesitas definir bien la medición desde el inicio
+</li>
+</ul>
+<p>Además:</p>
+
+<ul>
+<li>la dependencia del equipo técnico es mayor en mobile
+</li>
+<li>el margen de error en la implementación es más crítico
+</li>
+</ul>
+<h2 id="seccion-conclusion">🚀 Conclusión</h2>
+<p>No es solo una diferencia de herramientas, sino de arquitectura.</p>
+<p>Entender que:</p>
+
+<ul>
+<li>en web el tracking es externo
+</li>
+<li>y en mobile es parte del código
+</li>
+</ul>
+<p>permite diseñar mejores estrategias de medición y colaborar de forma más efectiva con desarrollo.</p>
+</div><p class="article-source"><a href="https://medium.com/@jennifercarmen/entendiendo-web-vs-mobile-analytics-01dcd5e978d0">Ver publicación original en Medium</a></p></div></div>
+</article>
+<section class="article-more" aria-labelledby="related-title"><h2 id="related-title">Sigue leyendo</h2>
+<ul class="article-related-list">
+<li><a href="/blog/google-tag-gateway/">Google Tag Gateway: el nuevo cambio en GTM que puede transformar cómo medimos las conversiones en 2026</a>
+</li>
+<li><a href="/blog/android-studio-kotlin-firebase/">Entender Android Studio, Kotlin y Firebase para mejorar tu perfil de analítica digital.</a>
+</li>
+</ul>
+</section><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Entendiendo Web vs Mobile Analytics.","datePublished":"2026-04-13","description":"Diferencias entre cómo se generan y se miden las interacciones en un sitio web y en una app.","author":{"@type":"Person","name":"Jennifer Carmen","url":"https://jennifercarmen.github.io"},"mainEntityOfPage":"https://jennifercarmen.github.io/blog/web-vs-mobile-analytics/","inLanguage":"es-PE"}</script>
+</main><!--$--><!--/$-->
+<footer class="blog-footer"><div class="blog-container"><span>© <!-- -->Jennifer Carmen</span><a href="/#contacto">Contacto</a></div>
+</footer></div>
+<script type="module" src="/article-reader.js"></script>
+</body>
+</html>

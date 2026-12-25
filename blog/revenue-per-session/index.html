@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue per Session (RPS): cómo conectar la adquisición, la conversión y la monetización en eCommerce | Jennifer Carmen</title>
+<meta name="description" content="Cómo usar los ingresos por sesión para evaluar la calidad del tráfico y decidir dónde optimizar un e-commerce.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Revenue per Session (RPS): cómo conectar la adquisición, la conversión y la monetización en eCommerce">
+<meta property="og:description" content="Cómo usar los ingresos por sesión para evaluar la calidad del tráfico y decidir dónde optimizar un e-commerce.">
+<meta property="og:url" content="https://jennifercarmen.github.io/blog/revenue-per-session/">
+<meta property="og:site_name" content="Jennifer Carmen">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="https://jennifercarmen.github.io">
+<meta property="og:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revenue per Session (RPS): cómo conectar la adquisición, la conversión y la monetización en eCommerce">
+<meta name="twitter:description" content="Cómo usar los ingresos por sesión para evaluar la calidad del tráfico y decidir dónde optimizar un e-commerce.">
+<meta name="twitter:image" content="https://jennifercarmen.github.io/og.png?v=20260829">
+<link rel="canonical" href="https://jennifercarmen.github.io/blog/revenue-per-session/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/_next/static/css/index.Q2o1vap3.css" data-rsc-css-href="/_next/static/css/index.Q2o1vap3.css" data-precedence="vite-rsc/importer-resources">
+<style data-vinext-fonts>/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local("Arial");
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0.00%;
+  size-adjust: 104.76%;
+}
+
+.__font_geist_1x7d0xu { font-family: 'Geist', 'Geist Fallback'; font-style: normal; }
+
+.__variable_geist_1x7d0xu { --font-sans: 'Geist', 'Geist Fallback'; }
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2) format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/_next/static/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.59%;
+}
+
+.__font_geist_mono_0f4jdpq { font-family: 'Geist Mono', 'Geist Mono Fallback'; font-style: normal; }
+
+.__variable_geist_mono_0f4jdpq { --font-mono: 'Geist Mono', 'Geist Mono Fallback'; }
+</style>
+<link rel="stylesheet" href="/blog.css?v=3">
+<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T8XNPMK3');</script><!-- End Google Tag Manager -->
+</head>
+<body class="__variable_geist_1x7d0xu __variable_geist_mono_0f4jdpq">
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8XNPMK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="blog-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="blog-header"><div class="blog-container blog-header-inner"><a class="blog-brand" href="/" aria-label="Jennifer Carmen, inicio del portafolio"><span class="brand-mark" aria-hidden="true">JS</span><span>Jennifer Carmen</span></a><nav aria-label="Navegación principal"><a href="/">Portafolio</a><a href="/blog/" aria-current="true">Blog</a></nav></div>
+</header>
+<main class="blog-container article-page" id="contenido"><div class="article-progress" aria-hidden="true"></div><div class="article-breadcrumb"><a href="/blog/#articulos">Todos los artículos</a></div>
+<article aria-labelledby="article-title">
+<header class="article-header"><p class="blog-eyebrow">Growth y producto</p><h1 id="article-title">Revenue per Session (RPS): cómo conectar la adquisición, la conversión y la monetización en eCommerce</h1><p class="article-deck">Cómo usar los ingresos por sesión para evaluar la calidad del tráfico y decidir dónde optimizar un e-commerce.</p><div class="article-meta"><a class="article-author" href="/"><img src="/images/jennifer-carmen.jpg" alt="" width="38" height="38"/>Jennifer Carmen</a><span class="article-meta-details"><time dateTime="2026-12-07">7 de diciembre de 2026</time><span>7<!-- --> min de lectura</span></span></div>
+</header><div class="article-toolbar" data-reader-controls="true" hidden=""><fieldset class="reader-sizes"><legend>Tamaño de letra</legend><button type="button" data-reader-size="normal" aria-label="Texto normal" aria-pressed="true">A</button><button type="button" data-reader-size="large" aria-label="Texto grande" aria-pressed="false">A</button><button type="button" data-reader-size="extra" aria-label="Texto extra grande" aria-pressed="false">A</button></fieldset><div class="reader-tone"><label for="reader-theme">Tema</label><select id="reader-theme" data-reader-theme="true"><option value="light">Claro</option><option value="sepia">Sepia</option><option value="dark">Oscuro</option></select></div></div><div class="article-layout"><details class="article-toc" data-reader-toc="true"><summary>En este artículo</summary><nav aria-label="En este artículo"><ol>
+<li><a href="#seccion-1-que-es-revenue-per-session">1. ¿Qué es Revenue per Session?</a>
+</li>
+<li><a href="#seccion-2-por-que-deberiamos-incorporar-el-rps-a-nuestra-estrategia-de-growth">2. ¿Por qué deberíamos incorporar el RPS a nuestra estrategia de Growth?</a>
+</li>
+<li><a href="#seccion-3-las-palancas-de-crecimiento-detras-del-rps">3. Las palancas de crecimiento detrás del RPS</a>
+</li>
+<li><a href="#seccion-optimizacion-de-la-conversion-cro">Optimización de la conversión (CRO)</a>
+</li>
+<li><a href="#seccion-optimizacion-de-la-monetizacion">Optimización de la monetización</a>
+</li>
+<li><a href="#seccion-4-revenue-per-session-y-roas-dos-indicadores-complementarios">4. Revenue per Session y ROAS: dos indicadores complementarios</a>
+</li>
+<li><a href="#seccion-un-ejemplo-aplicado-a-growth">Un ejemplo aplicado a Growth</a>
+</li>
+<li><a href="#seccion-5-como-utilizar-el-rps-para-identificar-oportunidades-de-growth">5. ¿Cómo utilizar el RPS para identificar oportunidades de Growth?</a>
+</li>
+<li><a href="#seccion-una-matriz-para-orientar-nuestras-decisiones">Una matriz para orientar nuestras decisiones</a>
+</li>
+<li><a href="#seccion-6-como-calcular-revenue-per-session-con-ga4-y-looker-studio">6. ¿Cómo calcular Revenue per Session con GA4 y Looker Studio?</a>
+</li>
+<li><a href="#seccion-7-existe-un-benchmark-ideal-de-revenue-per-session">7. ¿Existe un benchmark ideal de Revenue per Session?</a>
+</li>
+<li><a href="#seccion-8-de-medir-indicadores-a-construir-estrategias-de-crecimiento">8. De medir indicadores a construir estrategias de crecimiento.</a>
+</li>
+<li><a href="#seccion-referencias">Referencias</a>
+</li></ol></nav></details><div class="article-reading"><div class="article-prose">
+<p><em>Más tráfico no siempre significa mayor eficiencia. ¿Estamos aprovechando realmente el potencial económico de nuestras sesiones?</em></p>
+<p>Cuando analizamos el rendimiento de un eCommerce, es habitual encontrar indicadores como el ROAS, la tasa de conversión, el ticket promedio y el volumen de sesiones en nuestros dashboards.</p>
+<p>Sin embargo, desde una perspectiva de Growth, considero que el verdadero valor de estas métricas está en entender cómo se relacionan entre sí y cómo contribuyen al crecimiento del negocio.</p>
+<p>Durante el análisis de campañas comerciales, especialmente en eventos como Black Friday, Black Week o Cyber Days, surge una pregunta que considero fundamental:</p>
+<p><strong>¿Estamos generando más ingresos porque atraemos más tráfico o porque estamos monetizando mejor el tráfico que recibimos?</strong></p>
+<p>Para responderla, podemos incorporar un indicador conocido como Revenue per Session (RPS).</p>
+<h2 id="seccion-1-que-es-revenue-per-session">1. ¿Qué es Revenue per Session?</h2>
+<p>Revenue per Session, o ingresos por sesión, es una métrica que permite conocer cuánto ingreso genera, en promedio, cada sesión de nuestro sitio web.</p>
+<p>Su fórmula es:</p>
+<p><strong>RPS = Ingresos / Sesiones</strong></p>
+<p>Por ejemplo, si un eCommerce registra 10,000 sesiones y genera S/ 30,000 en ingresos de compra, su RPS será de S/ 3.</p>
+<p>Esto no significa que cada visitante haya gastado S/ 3, sino que cada sesión representa, en promedio, ese valor económico.</p>
+<p>No se trata de una métrica nueva. Empresas como <a href="https://www.littledata.io/">Littledata </a>la utilizan en sus estudios de benchmarks de eCommerce, mientras que <a href="https://www.klaviyo.com/">Klaviyo </a>propone analizarla junto con la tasa de conversión y el ticket promedio para priorizar iniciativas de optimización.</p>
+<h2 id="seccion-2-por-que-deberiamos-incorporar-el-rps-a-nuestra-estrategia-de-growth">2. ¿Por qué deberíamos incorporar el RPS a nuestra estrategia de Growth?</h2>
+<p>Imaginemos dos escenarios de un eCommerce antes y durante una campaña comercial.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/1020/1*Y3_1sBn__ECTk7VM1vMSYQ.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<p>A primera vista, los resultados podrían parecer positivos: aumentaron las sesiones, las transacciones y los ingresos.</p>
+<p>Sin embargo, al incorporar el RPS encontramos una perspectiva adicional.</p>
+<p>Aunque los ingresos crecieron un 20%, el valor económico generado por cada sesión disminuyó un 20%.</p>
+<p>Esto no significa necesariamente que la campaña haya fracasado, pero sí nos invita a investigar qué está ocurriendo:</p>
+
+<ul>
+<li>¿Estamos atrayendo tráfico con menor intención de compra?
+</li>
+<li>¿Los descuentos están reduciendo el ticket promedio?
+</li>
+<li>¿Existen problemas de disponibilidad de productos?
+</li>
+<li>¿Estamos experimentando fricciones en el proceso de compra?
+</li>
+<li>¿El crecimiento en ingresos está compensando los costos adicionales de adquisición?
+</li>
+</ul>
+<p>El RPS nos ayuda a pasar de una lectura descriptiva de los resultados a una conversación estratégica sobre las oportunidades de crecimiento.</p>
+<h2 id="seccion-3-las-palancas-de-crecimiento-detras-del-rps">3. Las palancas de crecimiento detrás del RPS</h2>
+<p>Una de las características más interesantes de este indicador es que podemos descomponerlo matemáticamente en:</p>
+<p><strong>Transacciones por sesión × Ticket promedio</strong></p>
+<p>Esta relación se obtiene de multiplicar:</p>
+<p>(Transacciones / Sesiones) × (Ingresos / Transacciones)</p>
+<p>Al simplificar las transacciones, obtenemos nuevamente:</p>
+<p>Ingresos / Sesiones.</p>
+<p>Esta descomposición permite identificar dos grandes palancas de crecimiento.</p>
+<h2 id="seccion-optimizacion-de-la-conversion-cro">Optimización de la conversión (CRO)</h2>
+<p>Podemos incrementar los ingresos por sesión mejorando la capacidad del sitio web para transformar visitas en compras.</p>
+<p>Algunas oportunidades son:</p>
+
+<ul>
+<li>Optimizar las fichas de producto.
+</li>
+<li>Reducir fricciones en el checkout.
+</li>
+<li>Mejorar la experiencia mobile.
+</li>
+<li>Facilitar la búsqueda y navegación.
+</li>
+<li>Comunicar las promociones con mayor claridad.
+</li>
+<li>Mejorar la disponibilidad y visibilidad del stock.
+</li>
+</ul>
+<h2 id="seccion-optimizacion-de-la-monetizacion">Optimización de la monetización</h2>
+<p>También podemos incrementar los ingresos por sesión aumentando el valor promedio de las transacciones.</p>
+<p>Algunas estrategias son:</p>
+
+<ul>
+<li>Cross-selling.
+</li>
+<li>Upselling.
+</li>
+<li>Bundles de productos.
+</li>
+<li>Recomendaciones personalizadas.
+</li>
+<li>Beneficios asociados a un monto mínimo de compra.
+</li>
+</ul>
+<p>Desde Growth, ambas palancas permiten explorar oportunidades de crecimiento sin depender exclusivamente de incrementar la inversión en adquisición.</p>
+<p><strong>Una precisión técnica:</strong> las transacciones por sesión no son necesariamente equivalentes a la tasa de sesiones con compra de GA4, ya que una misma sesión podría generar más de una transacción.</p>
+<h2 id="seccion-4-revenue-per-session-y-roas-dos-indicadores-complementarios">4. Revenue per Session y ROAS: dos indicadores complementarios</h2>
+<p>El ROAS (Return on Ad Spend) es ampliamente utilizado para evaluar la eficiencia de la inversión publicitaria.</p>
+<p>Google Ads lo relaciona con el valor de conversión obtenido respecto al costo de publicidad.</p>
+<p>Cuando el valor de conversión representa ingresos de compra, podemos expresarlo como:</p>
+<p><strong>ROAS = Ingresos atribuidos a publicidad / Inversión publicitaria</strong></p>
+<p>Mientras que el RPS responde una pregunta diferente:</p>
+<p><strong>¿Cuánto valor económico estamos generando por cada sesión?</strong></p>
+<p>Desde una perspectiva analítica, podemos establecer una relación matemática adicional:</p>
+<p><strong>ROAS = RPS / Costo por sesión</strong></p>
+<p>Esta relación es válida siempre que los ingresos, las sesiones y la inversión correspondan al mismo segmento de tráfico, periodo y criterio de atribución.</p>
+<p>Es una derivación matemática que propongo utilizar como herramienta de diagnóstico, no una fórmula oficial de Google Ads.</p>
+<h2 id="seccion-un-ejemplo-aplicado-a-growth">Un ejemplo aplicado a Growth</h2>
+<p>Supongamos que una campaña presenta los siguientes resultados:</p>
+
+<ul>
+<li>Inversión publicitaria: S/ 5,000.
+</li>
+<li>Sesiones atribuidas: 10,000.
+</li>
+<li>Ingresos atribuidos: S/ 30,000.
+</li>
+<li>Costo por sesión: S/ 0.50.
+</li>
+<li>Revenue per Session: S/ 3.00.
+</li>
+<li>ROAS: 6x.
+</li>
+</ul>
+<p>Si conseguimos incrementar el RPS de S/ 3.00 a S/ 3.60, manteniendo constantes la inversión y el volumen de sesiones, obtendríamos:</p>
+<figure><img src="https://cdn-images-1.medium.com/max/978/1*Ocwl_ohdyO3QuBfAnkEMig.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<p>En este escenario hipotético, conseguimos un incremento del 20% en los ingresos y el ROAS sin aumentar la inversión publicitaria.</p>
+<p>Esto permite visualizar cómo la optimización de la experiencia digital y la monetización pueden contribuir a mejorar la eficiencia publicitaria.</p>
+<h2 id="seccion-5-como-utilizar-el-rps-para-identificar-oportunidades-de-growth">5. ¿Cómo utilizar el RPS para identificar oportunidades de Growth?</h2>
+<p>Considero especialmente útil analizar este indicador en diferentes dimensiones.</p>
+<p><strong>Por canal de adquisición</strong></p>
+<p>Identificar qué canales presentan mayor o menor capacidad de monetización del tráfico recibido.</p>
+<p><strong>Por campaña</strong></p>
+<p>Evaluar si el tráfico adquirido mediante una campaña comercial está generando el valor económico esperado.</p>
+<p><strong>Por dispositivo</strong></p>
+<p>Detectar diferencias entre mobile y desktop que puedan orientar investigaciones de experiencia de usuario y conversión.</p>
+<p><strong>Por landing page</strong></p>
+<p>Identificar páginas de entrada asociadas con diferentes niveles de monetización.</p>
+<p><strong>Por periodo comercial</strong></p>
+<p>Evaluar si eventos como Black Friday, Black Week o Cyber Days están incrementando únicamente el volumen de tráfico o también su capacidad de generar ingresos.</p>
+<h2 id="seccion-una-matriz-para-orientar-nuestras-decisiones">Una matriz para orientar nuestras decisiones</h2>
+<figure><img src="https://cdn-images-1.medium.com/max/1024/1*BHwaKhx3QXI2t6riQEzyQA.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Matriz de diagnóstico inicial.</figcaption></figure>
+<p>Esta matriz es una propuesta de diagnóstico inicial. No pretende establecer relaciones causales ni reemplazar el análisis detallado del negocio.</p>
+<p>Los hallazgos deben convertirse en hipótesis que podamos investigar, priorizar y, cuando sea posible, validar mediante experimentación.</p>
+<h2 id="seccion-6-como-calcular-revenue-per-session-con-ga4-y-looker-studio">6. ¿Cómo calcular Revenue per Session con GA4 y Looker Studio?</h2>
+<p>Google Analytics 4 proporciona las métricas necesarias para construir este indicador mediante su medición de sesiones e ingresos de compra.</p>
+<p>En Looker Studio podemos crear un campo calculado utilizando:</p>
+<p><strong>Ingresos de compra / Sesiones</strong></p>
+<p>Posteriormente, configuramos el tipo de dato como moneda.</p>
+<p>Para garantizar una interpretación adecuada, recomiendo considerar lo siguiente:</p>
+
+<ul>
+<li>Validar la implementación de los eventos de eCommerce.
+</li>
+<li>Verificar la consistencia de los ingresos registrados.
+</li>
+<li>Mantener una definición de ingresos compatible con el análisis, incluyendo el tratamiento de devoluciones.
+</li>
+<li>Utilizar periodos y segmentos comparables.
+</li>
+<li>Evitar mezclar ingresos atribuidos por plataformas publicitarias con sesiones de GA4 sin validar sus diferencias metodológicas.
+</li>
+</ul>
+<p>También debemos evitar calcular el RPS de un periodo mediante un promedio simple de los RPS diarios.</p>
+<p>La forma correcta es dividir los ingresos acumulados entre las sesiones acumuladas.</p>
+<h2 id="seccion-7-existe-un-benchmark-ideal-de-revenue-per-session">7. ¿Existe un benchmark ideal de Revenue per Session?</h2>
+<p>Littledata publica referencias de Revenue per Session para diferentes industrias a partir de datos de tiendas Shopify.</p>
+<p>Estas referencias pueden ayudarnos a contextualizar el rendimiento, pero no deberían convertirse automáticamente en objetivos de negocio.</p>
+<p>El RPS está condicionado por factores como el sector, la moneda, los precios, el ticket promedio, la composición del tráfico y el comportamiento de los consumidores.</p>
+<p>Por ello, recomiendo comenzar estableciendo un baseline propio y analizar cómo evoluciona el indicador a lo largo del tiempo.</p>
+<p>El objetivo no debería ser alcanzar un número universal, sino identificar oportunidades para mejorar la monetización del tráfico dentro del contexto económico de cada negocio.</p>
+<h2 id="seccion-8-de-medir-indicadores-a-construir-estrategias-de-crecimiento">8. De medir indicadores a construir estrategias de crecimiento.</h2>
+<p>Revenue per Session no reemplaza al ROAS, al CAC, al LTV ni a los indicadores de rentabilidad.</p>
+<p>Tampoco representa utilidad, demuestra incrementalidad o permite determinar por sí solo si debemos incrementar la inversión publicitaria.</p>
+<p>Su valor reside en ayudarnos a conectar tres dimensiones fundamentales del crecimiento:</p>
+<p><strong>Adquisición:</strong> atraer tráfico con potencial de generar valor.</p>
+<p><strong>Conversión:</strong> transformar las visitas en compras.</p>
+<p><strong>Monetización:</strong> maximizar el valor económico de las transacciones.</p>
+<p>Desde mi perspectiva, uno de los principales desafíos de Growth no está en la cantidad de métricas que podemos incorporar a un dashboard, sino en nuestra capacidad para relacionarlas, formular hipótesis y convertir los insights en decisiones accionables.</p>
+<p>Porque crecer no consiste únicamente en atraer más tráfico.</p>
+<p><strong>También consiste en generar más valor con el tráfico que ya tenemos.</strong></p>
+<h2 id="seccion-referencias">Referencias</h2>
+<ol>
+<li>Littledata. Revenue per Session Benchmark by Industry.<br><a href="https://www.littledata.io/benchmarks/revenue-per-session">https://www.littledata.io/benchmarks/revenue-per-session</a>
+</li>
+<li>Klaviyo. How UK brands turn browsers into buyers with ecommerce conversion rate optimisation.<br><a href="https://www.klaviyo.com/uk/blog/ecommerce-conversion-rate-optimisation">https://www.klaviyo.com/uk/blog/ecommerce-conversion-rate-optimisation</a>
+</li>
+<li>Google for Developers. Google Analytics Data API: dimensiones y métricas.<br><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema?hl=es">https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema?hl=es</a>
+</li>
+<li>Google Ads Help. About Target ROAS bidding.<br><a href="https://support.google.com/google-ads/answer/6268637">https://support.google.com/google-ads/answer/6268637</a>
+</li></ol>
+</div><p class="article-source"><a href="https://medium.com/@jennifercarmen/revenue-per-session-rps-c%C3%B3mo-conectar-la-adquisici%C3%B3n-la-conversi%C3%B3n-y-la-monetizaci%C3%B3n-en-ce27f484c5d0">Ver publicación original en Medium</a></p></div></div>
+</article>
+<section class="article-more" aria-labelledby="related-title"><h2 id="related-title">Sigue leyendo</h2>
+<ul class="article-related-list">
+<li><a href="/blog/product-market-fit/">Product-Market Fit: cómo detectar si un producto realmente está conectando con el mercado</a>
+</li>
+</ul>
+</section><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Revenue per Session (RPS): cómo conectar la adquisición, la conversión y la monetización en eCommerce","datePublished":"2026-12-07","description":"Cómo usar los ingresos por sesión para evaluar la calidad del tráfico y decidir dónde optimizar un e-commerce.","author":{"@type":"Person","name":"Jennifer Carmen","url":"https://jennifercarmen.github.io"},"mainEntityOfPage":"https://jennifercarmen.github.io/blog/revenue-per-session/","inLanguage":"es-PE"}</script>
+</main><!--$--><!--/$-->
+<footer class="blog-footer"><div class="blog-container"><span>© <!-- -->Jennifer Carmen</span><a href="/#contacto">Contacto</a></div>
+</footer></div>
+<script type="module" src="/article-reader.js"></script>
+</body>
+</html>
